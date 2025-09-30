@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> 🎂 Feliz Cumpleaños Maricielo 🎂 </title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-bg: linear-gradient(to top, #ff6b9d, #4a0e4e);
+        --cake-layer1: linear-gradient(to bottom, #ff85a2, #ff6b9d);
+        --cake-layer2: linear-gradient(to bottom, #a855f7, #9333ea);
+        --cake-layer3: linear-gradient(to bottom, #fbbf24, #f59e0b);
+        --frosting: #fff;
+        --candle-color: linear-gradient(to bottom, #ef4444, #dc2626);
+        --flame-color: radial-gradient(circle, #ffd700, #ff4500);
+      }
+
+      body {
+        background-image: var(--color-bg);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-direction: column;
+      }
+
+      h1 {
+        position: absolute;
+        top: 20px;
+        text-align: center;
+        width: 100%;
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+        font-weight: 300;
+        font-size: 28px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      }
+
+      .cake_wrapper {
+        position: relative;
+        z-index: 5;
+        margin-bottom: 100px;
+        margin-top: 30vh;
+      }
+
+      .cake_layer {
+        width: 300px;
+        height: 80px;
+        border-radius: 10px;
+        position: relative;
+        margin: 0 auto;
+      }
+
+      .cake_layer-1 {
+        background: var(--cake-layer1);
+        width: 250px;
+        margin-top: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      }
+
+      .cake_layer-2 {
+        background: var(--cake-layer2);
+        width: 280px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      }
+
+      .cake_layer-3 {
+        background: var(--cake-layer3);
+        width: 300px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      }
+
+      .frosting {
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        right: 0;
+        height: 15px;
+        background: var(--frosting);
+        border-radius: 0 0 10px 10px;
+      }
+
+      .frosting::before,
+      .frosting::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--frosting);
+        border-radius: 50%;
+        bottom: 5px;
+      }
+
+      .frosting::before {
+        left: 20%;
+      }
+
+      .frosting::after {
+        right: 20%;
+      }
+
+      .candles_container {
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 25px;
+        z-index: 10;
+      }
+
+      .candle {
+        position: relative;
+        width: 15px;
+        height: 60px;
+        background: var(--candle-color);
+        border-radius: 3px 3px 0 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      }
+
+      .candle::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 8px;
+        background: #333;
+        border-radius: 2px;
+      }
+
+      .flame {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 30px;
+        background: var(--flame-color);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        opacity: 0;
+        animation: light-candle 0.5s ease-out forwards, flicker 0.3s ease-in-out infinite;
+      }
+
+      .flame::after {
+        content: '';
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 10px;
+        height: 15px;
+        background: radial-gradient(circle, #fff, transparent);
+        border-radius: 50%;
+      }
+
+      .candle-1 .flame { animation-delay: 1s, 1s; }
+      .candle-2 .flame { animation-delay: 1.2s, 1.2s; }
+      .candle-3 .flame { animation-delay: 1.4s, 1.4s; }
+      .candle-4 .flame { animation-delay: 1.6s, 1.6s; }
+      .candle-5 .flame { animation-delay: 1.8s, 1.8s; }
+      .candle-6 .flame { animation-delay: 2s, 2s; }
+      .candle-7 .flame { animation-delay: 2.2s, 2.2s; }
+
+      @keyframes light-candle {
+        0% {
+          opacity: 0;
+          transform: translateX(-50%) scale(0);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1);
+        }
+      }
+
+      @keyframes flicker {
+        0%, 100% {
+          transform: translateX(-50%) scale(1) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) scale(1.1) translateY(-2px);
+        }
+      }
+
+      .light {
+        position: absolute;
+        bottom: 0px;
+        width: 10px;
+        height: 10px;
+        background-color: rgb(255, 251, 0);
+        border-radius: 50%;
+        filter: blur(2px);
+        animation: confetti-fall 7s linear infinite backwards;
+        z-index: 1;
+      }
+
+      .light-1 { left: 5%; animation-delay: 1s; background-color: #ff6b9d; }
+      .light-2 { left: 15%; animation-delay: 0.5s; background-color: #a855f7; }
+      .light-3 { left: 25%; animation-delay: 0.3s; background-color: #fbbf24; }
+      .light-4 { left: 35%; animation-delay: 0.9s; background-color: #ff85a2; }
+      .light-5 { left: 45%; animation-delay: 1.5s; background-color: #ec4899; }
+      .light-6 { left: 55%; animation-delay: 3s; background-color: #f59e0b; }
+      .light-7 { left: 65%; animation-delay: 2s; background-color: #9333ea; }
+      .light-8 { left: 75%; animation-delay: 3.5s; background-color: #ff6b9d; }
+      .light-9 { left: 85%; animation-delay: 2s; background-color: #fbbf24; }
+      .light-10 { left: 92%; animation-delay: 3.5s; background-color: #a855f7; }
+      .light-11 { left: 95%; animation-delay: 3s; background-color: #ff85a2; }
+      .light-12 { left: 98%; animation-delay: 0.5s; background-color: #ec4899; }
+
+      @keyframes confetti-fall {
+        0% {
+          opacity: 0;
+          transform: translateY(0) translateX(0) rotate(0deg);
+        }
+        25% {
+          opacity: 1;
+          transform: translateY(-100px) translateX(10px) rotate(90deg);
+        }
+        50% {
+          transform: translateY(-200px) translateX(-10px) rotate(180deg);
+        }
+        75% {
+          transform: translateY(-400px) translateX(15px) rotate(270deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-600px) translateX(-5px) rotate(360deg);
+        }
+      }
+
+      .cake-btn {
+        padding: 15px 30px;
+        font-size: 18px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(45deg, #ff6b9d, #a855f7);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        z-index: 999;
+        margin-top: 40px;
+      }
+
+      .cake-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+        background: linear-gradient(45deg, #a855f7, #ff6b9d);
+      }
+
+      .decoration {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: #fff;
+        border-radius: 50%;
+        opacity: 0.7;
+      }
+
+      .cake_layer-1 .decoration:nth-child(2) { top: 30%; left: 15%; }
+      .cake_layer-1 .decoration:nth-child(3) { top: 30%; right: 15%; }
+      .cake_layer-2 .decoration:nth-child(2) { top: 30%; left: 20%; }
+      .cake_layer-2 .decoration:nth-child(3) { top: 30%; right: 20%; }
+      .cake_layer-3 .decoration:nth-child(2) { top: 30%; left: 25%; }
+      .cake_layer-3 .decoration:nth-child(3) { top: 30%; right: 25%; }
+
+    </style>
+  </head>
+  <body>
+    <audio
+      id="id_audio"
+      src="TikVid.io_7290550810310642950.mp3"
+    ></audio>
+    <h1> 🎂🎈🎉Feliz Cumpleaños Maricielo🎉🎈🎂 </h1>
+    
+    <div class="cake_wrapper">
+      <div class="candles_container">
+        <div class="candle candle-2">
+          <div class="flame"></div>
+        </div>
+        <div class="candle candle-3">
+          <div class="flame"></div>
+        </div>
+        <div class="candle candle-4">
+          <div class="flame"></div>
+        </div>
+        <div class="candle candle-5">
+          <div class="flame"></div>
+        </div>
+        <div class="candle candle-6">
+          <div class="flame"></div>
+        </div>
+      </div>
+
+      <div class="cake_layer cake_layer-1">
+        <div class="frosting"></div>
+        <div class="decoration"></div>
+        <div class="decoration"></div>
+      </div>
+      <div class="cake_layer cake_layer-2">
+        <div class="frosting"></div>
+        <div class="decoration"></div>
+        <div class="decoration"></div>
+      </div>
+      <div class="cake_layer cake_layer-3">
+        <div class="frosting"></div>
+        <div class="decoration"></div>
+        <div class="decoration"></div>
+      </div>
+    </div>
+
+    <div class="light light-1"></div>
+    <div class="light light-2"></div>
+    <div class="light light-3"></div>
+    <div class="light light-4"></div>
+    <div class="light light-5"></div>
+    <div class="light light-6"></div>
+    <div class="light light-7"></div>
+    <div class="light light-8"></div>
+    <div class="light light-9"></div>
+    <div class="light light-10"></div>
+    <div class="light light-11"></div>
+    <div class="light light-12"></div>
+    
+    <button class="cake-btn">CLICK AQUÍ</button>
+    
+    <script>
+      const cakeBtn = document.querySelector(".cake-btn");
+      const audio = document.getElementById("id_audio")
+      cakeBtn.onclick = () => {
+        audio.play()
+        audio.volume = 0.5
+      }
+    </script>
+  </body>
+</html>
